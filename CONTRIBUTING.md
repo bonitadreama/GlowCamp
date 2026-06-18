@@ -12,13 +12,27 @@ Thank you for helping make loop-based music creation accessible again.
 
 ## Local Development
 
-Start a local server from the repository root:
+For the Windows desktop edition:
+
+```powershell
+npm install
+npm start
+```
+
+For the web edition, start a local server from the repository root:
 
 ```powershell
 python -m http.server 5177 --bind 127.0.0.1
 ```
 
 Open <http://127.0.0.1:5177/>.
+
+Desktop release builds are created with:
+
+```powershell
+npm run dist:portable
+npm run dist:installer
+```
 
 ## Pull Requests
 
@@ -37,7 +51,7 @@ requests.
 
 Please include:
 
-- Browser and version
+- Desktop app version, or browser and version
 - Operating system
 - Audio input/output device type
 - Whether the problem affects One Shot, Loop, microphone recording, or WAV

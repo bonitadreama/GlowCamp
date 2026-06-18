@@ -6,13 +6,15 @@ of Samsung Soundcamp's discontinued Looper.
 Load or record sounds into a grid of glowing pads, choose whether each pad acts
 as a one-shot or continuous loop, perform a song, and export the result as WAV.
 
-## Current Edition
+## Editions
 
-This repository currently contains **GlowCamp Web**, a local-first browser
-version built with plain HTML, CSS, JavaScript, and the Web Audio API.
+This repository contains two editions powered by the same HTML, CSS,
+JavaScript, and Web Audio code:
 
-A Windows desktop edition is planned. The goal is to share the same interface
-and audio behavior between both editions.
+- **GlowCamp Desktop for Windows** — an offline Electron app available as a
+  portable executable or standard installer.
+- **GlowCamp Web** — a local-first browser version for current Chromium-based
+  browsers.
 
 ## Features
 
@@ -29,7 +31,31 @@ and audio behavior between both editions.
 - Mouse, keyboard, touchscreen, and pen support
 - No account or cloud service required
 
-## Run GlowCamp
+## Run GlowCamp Desktop
+
+Install [Node.js](https://nodejs.org/), then run:
+
+```powershell
+npm install
+npm start
+```
+
+The desktop edition loads all application code locally. It does not require an
+internet connection after dependencies have been installed or after a release
+has been downloaded.
+
+### Build The Windows App
+
+```powershell
+npm run dist:portable
+npm run dist:installer
+```
+
+Finished files are written to `release/`. Builds are currently unsigned, so
+Windows SmartScreen may show an unrecognized-publisher warning until the
+project adopts code signing.
+
+## Run GlowCamp Web
 
 GlowCamp should be served from localhost so browser audio and microphone
 features work correctly.
@@ -73,8 +99,9 @@ GlowCamp has three related save formats:
 - **Download WAV** downloads the latest recorded performance as a finished
   stereo audio file.
 
-Browser storage belongs to that browser and device. Clearing site data can
-remove locally saved button sets.
+Saved sets in the desktop edition live in GlowCamp's local application data.
+Web-edition storage belongs to that browser and device. Clearing app or browser
+data can remove locally saved button sets, so export important work.
 
 ## Keyboard Controls
 
@@ -98,8 +125,8 @@ GlowCamp is an early working prototype. Important planned work includes:
 - Per-pad effects
 - MIDI input
 - Undo and redo
-- Installable PWA packaging
-- Windows desktop packaging
+- Signed Windows releases
+- macOS and Linux packaging
 - Automated audio-engine tests
 
 ## Contributing

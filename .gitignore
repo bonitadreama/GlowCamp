@@ -16,3 +16,10 @@ node_modules/
 dist/
 build/
 coverage/
+
+release/
+
+# Keep the generated application icon, but ignore other build scratch files.
+!build/
+build/*
+!build/icon.png
